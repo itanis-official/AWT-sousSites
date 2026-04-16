@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu de Navigation - Intranet Entreprise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #102a54;
+            --secondary-dark: #08142f;
+            --white: #ffffff;
+            --light-gray: #f5f7fa;
+            --text-primary: #1a1a1a;
+            --text-secondary: #6b7280;
+            --accent-blue: #3b82f6;
+            --hover-shadow: 0 20px 40px rgba(16, 42, 84, 0.15);
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8edf3 100%);
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(8, 20, 47, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .header h1 {
+            color: var(--white);
+            font-size: 2.25rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(16, 42, 84, 0.08);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-dark) 0%, var(--accent-blue) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .menu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-card:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent-blue) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(16, 42, 84, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .card-arrow {
+            width: 32px;
+            height: 32px;
+            background: rgba(16, 42, 84, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .card-arrow svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--primary-dark);
+            stroke-width: 2.5;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover .card-arrow {
+            background: var(--primary-dark);
+        }
+
+        .menu-card:hover .card-arrow svg {
+            stroke: var(--white);
+            transform: translateX(3px);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+            line-height: 1.4;
+        }
+
+        .card-number {
+            color: var(--accent-blue);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-top: 0.75rem;
+            opacity: 0.9;
+        }
+
+        /* Icônes personnalisées pour chaque section */
+        .icon-commercial::before { content: '📊'; }
+        .icon-juridique::before { content: '⚖️'; }
+        .icon-gestion::before { content: '💼'; }
+        .icon-rh::before { content: '👥'; }
+        .icon-qualite::before { content: '✓'; font-size: 2rem; }
+        .icon-documentation::before { content: '📚'; }
+        .icon-modeles::before { content: '📋'; }
+        .icon-it::before { content: '💻'; }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 2rem 1.5rem;
+            }
+
+            .header h1 {
+                font-size: 1.75rem;
+            }
+
+            .header p {
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+            .menu-card {
+                padding: 1.5rem;
+            }
+
+            .card-title {
+                font-size: 1.125rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .menu-card {
+                padding: 1.25rem;
+            }
+
+            .card-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Animation d'entrée */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .menu-card:nth-child(1) { animation-delay: 0.1s; }
+        .menu-card:nth-child(2) { animation-delay: 0.15s; }
+        .menu-card:nth-child(3) { animation-delay: 0.2s; }
+        .menu-card:nth-child(4) { animation-delay: 0.25s; }
+        .menu-card:nth-child(5) { animation-delay: 0.3s; }
+        .menu-card:nth-child(6) { animation-delay: 0.35s; }
+        .menu-card:nth-child(7) { animation-delay: 0.4s; }
+        .menu-card:nth-child(8) { animation-delay: 0.45s; }
+
+        /* Focus pour accessibilité */
+        .menu-card:focus {
+            outline: 3px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Portail Intranet</h1>
+        <p>Accédez rapidement à tous vos services et ressources d'entreprise</p>
+    </header>
+
+    <div class="container">
+        <div class="menu-grid">
+            <!-- Commercial & Marketing -->
+            <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Commercial & Marketing">
+                <div class="card-header">
+                    <div class="card-icon icon-commercial"></div>
+                    <div class="card-arrow">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-number">I</div>
+                    <h2 class="card-title">Commercial & Marketing</h2>
+                    <p class="card-description">Outils de vente, CRM, campagnes et stratégies marketing</p>
+                </div>
+            </div>
+
+            <!-- Juridique -->
+            <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Juridique">
+                <div class="card-header">
+                    <div class="card-icon icon-juridique"></div>
+                    <div class="card-arrow">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-number">II</div>
+                    <h2 class="card-title">Juridique</h2>
+                    <p class="card-description">Contrats, conformité légale et conseil juridique</p>
+                </div>
+            </div>
+
+            <!-- Gestion -->
+            <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Gestion">
+                <div class="card-header">
+                    <div class="card-icon icon-gestion"></div>
+                    <div class="card-arrow">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-number">III</div>
+                    <h2 class="card-title">Gestion</h2>
+                    <p class="card-description">Finance, comptabilité et pilotage budgétaire</p>
+                </div>
+            </div>
+
+            <!-- Ressources Humaines -->
+            <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Ressources Humaines">
+                <div class="card-header">
+                    <div class="card-icon icon-rh"></div>
+                    <div class="card-arrow">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-number">IV</div>
+                    <h2 class="card-title">Ressources Humaines (RH)</h2>
+                    <p class="card-description">Recrutement, formation, paie et gestion du personnel</p>
+                </div>
+            </div>
+
+            <!-- Qualité & Conformité -->
+            <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Qualité & Conformité">
+                <div class="card-header">
+                    <div class="card-icon icon-qualite"></div>
+                    <div class="card-arrow">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-number">V</div>
+                    <h2 class="card-title">Qualité & Conformité</h2>
+                    <p class="card-description">Normes ISO, audits et processus d'amélioration continue</p>
+                </div>
+            </div>
+
+            <!-- Documentation -->
+            <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Documentation">
+                <div class="card-header">
+                    <div class="card-icon icon-documentation"></div>
+                    <div class="card-arrow">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-number">X</div>
+                    <h2 class="card-title">Documentation</h2>
+                    <p class="card-description">Guides, procédures et base de connaissances</p>
+                </div>
+            </div>
+
+            <!-- Modèles de travail -->
+            <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Modèles de travail">
+                <div class="card-header">
+                    <div class="card-icon icon-modeles"></div>
+                    <div class="card-arrow">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-number">XI</div>
+                    <h2 class="card-title">Modèles de travail</h2>
+                    <p class="card-description">Templates, formulaires et documents standardisés</p>
+                </div>
+            </div>
+
+            <!-- IT & système d'information -->
+            <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module IT & système d'information">
+                <div class="card-header">
+                    <div class="card-icon icon-it"></div>
+                    <div class="card-arrow">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-number">XII</div>
+                    <h2 class="card-title">IT & système d'information</h2>
+                    <p class="card-description">Support informatique, applications et infrastructure</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gestion des clics sur les cartes
+        document.querySelectorAll('.menu-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.card-title').textContent;
+                console.log('Navigation vers: ' + title);
+                // Ici, vous pouvez ajouter la logique de navigation
+                // window.location.href = 'url-de-destination';
+            });
+
+            // Accessibilité clavier
+            card.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
