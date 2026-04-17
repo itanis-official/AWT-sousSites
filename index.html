@@ -593,7 +593,11 @@
             <h2 class="section-title">Services & Ressources</h2>
             <div class="menu-grid">
                 <!-- Commercial & Marketing -->
-                <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Commercial & Marketing">
+                <div class="menu-card"  data-url="https://awtauditconseil.sharepoint.com/sites/AWT-Cloud/Commercial%26Marketing"
+     tabindex="0" 
+     role="button" 
+     aria-label="Accéder au module Commercial & Marketing">
+
                     <div class="card-header">
                         <div class="card-icon icon-commercial"></div>
                         <div class="card-arrow">
@@ -610,7 +614,9 @@
                 </div>
 
                 <!-- Juridique -->
-                <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Juridique">
+                <div class="menu-card" 
+     data-url="https://awtauditconseil.sharepoint.com/sites/AWT-Cloud/Juridique"
+     tabindex="0" role="button" aria-label="Accéder au module Juridique">
                     <div class="card-header">
                         <div class="card-icon icon-juridique"></div>
                         <div class="card-arrow">
@@ -627,7 +633,9 @@
                 </div>
 
                 <!-- Gestion -->
-                <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Gestion">
+                <div class="menu-card" 
+     data-url="https://awtauditconseil.sharepoint.com/sites/AWT-Cloud/Gestion"
+     tabindex="0" role="button" aria-label="Accéder au module Gestion">
                     <div class="card-header">
                         <div class="card-icon icon-gestion"></div>
                         <div class="card-arrow">
@@ -644,7 +652,9 @@
                 </div>
 
                 <!-- Ressources Humaines -->
-                <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Ressources Humaines">
+                <div class="menu-card" 
+     data-url="https://awtauditconseil.sharepoint.com/sites/AWT-Cloud/Ressources-Humaines"
+     tabindex="0" role="button" aria-label="Accéder au module RH">
                     <div class="card-header">
                         <div class="card-icon icon-rh"></div>
                         <div class="card-arrow">
@@ -661,7 +671,9 @@
                 </div>
 
                 <!-- Qualité & Conformité -->
-                <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Qualité & Conformité">
+                <div class="menu-card" 
+     data-url="https://awtauditconseil.sharepoint.com/sites/AWT-Cloud/Qualit%C3%A9%20%26%20Conformit%C3%A9"
+     tabindex="0" role="button" aria-label="Accéder au module Qualité">
                     <div class="card-header">
                         <div class="card-icon icon-qualite"></div>
                         <div class="card-arrow">
@@ -678,7 +690,9 @@
                 </div>
 
                 <!-- Documentation -->
-                <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Documentation">
+                <div class="menu-card" 
+     data-url="https://awtauditconseil.sharepoint.com/sites/AWT-Cloud/Documentation"
+     tabindex="0" role="button" aria-label="Accéder au module Documentation">
                     <div class="card-header">
                         <div class="card-icon icon-documentation"></div>
                         <div class="card-arrow">
@@ -695,7 +709,9 @@
                 </div>
 
                 <!-- Modèles de travail -->
-                <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module Modèles de travail">
+                <div class="menu-card" 
+     data-url="https://awtauditconseil.sharepoint.com/sites/AWT-Cloud/Mod%C3%A8les%20de%20travail"
+     tabindex="0" role="button" aria-label="Accéder aux modèles de travail">
                     <div class="card-header">
                         <div class="card-icon icon-modeles"></div>
                         <div class="card-arrow">
@@ -712,7 +728,9 @@
                 </div>
 
                 <!-- IT & système d'information -->
-                <div class="menu-card" tabindex="0" role="button" aria-label="Accéder au module IT & système d'information">
+               <div class="menu-card" 
+     data-url="https://awtauditconseil.sharepoint.com/sites/AWT-Cloud/IT%20&%20syst%C3%A8me%20d'info"
+     tabindex="0" role="button" aria-label="Accéder au module IT">
                     <div class="card-header">
                         <div class="card-icon icon-it"></div>
                         <div class="card-arrow">
@@ -822,6 +840,25 @@
                 }
             });
         });
+
+        document.querySelectorAll('.menu-card').forEach(card => {
+    card.addEventListener('click', function() {
+        const url = this.getAttribute('data-url');
+        if (url) {
+            window.open(url, '_blank'); // ouvre SharePoint dans nouvel onglet
+        }
+    });
+
+    // Accessibilité clavier (Entrée)
+    card.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const url = this.getAttribute('data-url');
+            if (url) {
+                window.open(url, '_blank');
+            }
+        }
+    });
+});
     </script>
 </body>
 </html>
